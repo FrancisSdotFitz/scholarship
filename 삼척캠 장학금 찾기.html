@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼척캠 장학금 찾기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for students: calm, exact, trustworthy
+   IDEA a tuition-office ticket: the deadline stub you tear off and keep
+   PICTURE the national-scholarship D-day ticket + a live tally bar of my matches
+   COLOUR Samcheok sea blue ground band, white panels, rose (Samcheok rose festival) for deadlines
+   TYPE Gothic A1 800 display + Noto Sans KR text
+   LAYOUT laptop: sea band with title left, ticket right; below, conditions panel left (sticky), results right. phone: title, ticket, conditions, results */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1319);--panel:light-dark(#f3f6f9,#141e27);--line:light-dark(#d6dee6,#26333f);--ink:light-dark(#13202b,#e8eef3);--mute:light-dark(#566573,#9fb0be);--sea:light-dark(#0b4a7d,#0e3a5f);--sea-ink:light-dark(#0b4a7d,#7cc0f2);--rose:light-dark(#c8304f,#ff7b93);--rose-bg:light-dark(#fde8ec,#3a1a22);--yes:light-dark(#0b4a7d,#4fa3e0);--maybe:light-dark(#8a5a00,#f0c060)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--sea-ink)}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);color:#fff}
+.top .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.top p{margin:10px 0 0;max-width:34em;color:#d7e7f4}
+.who{font-size:15px;color:#bcd6ea;margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);background:#fff;color:#13202b;border-radius:14px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.stub{background:#fde8ec;color:#c8304f;padding:20px 22px;display:grid;place-content:center;text-align:center;border-right:2px dashed #e7b3be}
+.stub b{font:800 clamp(40px,6vw,60px)/1 "Gothic A1",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.stub span{font-size:14px;font-weight:700}
+.tk{padding:18px 20px}
+.tk h2{font-size:20px;margin-bottom:6px}
+.tk p{color:#3c4a56;margin:0 0 4px;font-size:15px}
+.tk a{display:inline-block;margin-top:8px;font-weight:700;color:#0b4a7d}
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+aside h2{font-size:22px;margin-bottom:4px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.f{margin-bottom:14px}
+.f>label,.f>.lab{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+select,input[type=number]{width:100%;font:16px "Noto Sans KR",sans-serif;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;cursor:pointer}
+.chip input{width:16px;height:16px;margin:0;accent-color:var(--sea)}
+.chip:has(input:checked){border-color:var(--sea-ink);background:color-mix(in srgb,var(--sea-ink) 12%,var(--bg));font-weight:700}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.reset{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.sum{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.nums div{font-size:15px;color:var(--mute)}
+.nums b{font:800 clamp(28px,4vw,40px)/1 "Gothic A1",sans-serif;margin-right:4px}
+.n-yes b{color:var(--yes)}.n-maybe b{color:var(--maybe)}.n-no b{color:var(--mute)}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:10px 0}
+.meter i{display:block;transition:width .4s}
+.meter .y{background:var(--yes)}.meter .m{background:var(--maybe)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.alert{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--rose-bg);color:var(--ink);font-size:15px}
+.alert b{color:var(--rose)}
+.list{display:grid;gap:12px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.card.no{opacity:.62}
+.ch{display:flex;gap:10px;align-items:flex-start}
+.ch h3{font-size:19px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.st,.cat{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.st.yes{background:var(--yes);color:var(--bg)}
+.st.maybe{border:1.5px solid var(--maybe);color:var(--maybe)}
+.st.no{background:var(--line);color:var(--mute)}
+.cat{background:var(--panel);color:var(--mute)}
+.dd{background:var(--rose-bg);color:var(--rose)}
+.save{flex:none;min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:14px}
+.save[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.amt{font-weight:700;margin:6px 0 4px}
+.why{margin:0 0 8px;color:var(--ink)}
+.why::before{content:attr(data-k);font-weight:700;margin-right:6px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.links{margin-top:8px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.more{margin-top:14px;width:100%;min-height:44px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--mute)}
+.empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.plan{background:var(--panel);border-top:1px solid var(--line)}
+.plan h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:16px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl time{font:800 20px/1.2 "Gothic A1",sans-serif;white-space:nowrap}
+.tl time small{display:block;font:500 13px/1.3 "Noto Sans KR",sans-serif;color:var(--mute)}
+.tl .now{background:var(--yes);color:#fff}
+.mbar{display:none}
+@media(max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--sea);color:#fff;font-size:15px;transition:transform .25s}
+.mbar b{font:800 22px/1 "Gothic A1",sans-serif;margin-right:2px}
+.mbar a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;text-decoration:none;white-space:nowrap}
+.mbar.off{transform:translateY(110%)}
+body{padding-bottom:72px}}
+.tl .x{color:var(--mute);font-size:14px;display:block}
+.tl .hot time{color:var(--rose)}
+.foot{font-size:14px;color:var(--mute)}
+.foot h2{font-size:20px;color:var(--ink);margin-bottom:8px}
+.foot ul{padding-left:18px;margin:6px 0 14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media(max-width:700px){.top .in{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tl li .dd{grid-column:2}}
+@media(max-width:420px){.ticket{grid-template-columns:1fr}.stub{border-right:0;border-bottom:2px dashed #e7b3be;padding:14px}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="in">
+    <div>
+      <div class="who">강원대학교 삼척캠퍼스 학생용</div>
+      <h1>삼척캠 장학금 찾기</h1>
+      <p>내 학년, 성적, 소득구간, 출신 지역을 고르면 교내·국가·지자체 장학금 중 받을 수 있는 것과 신청 시기를 바로 보여줘요.</p>
+    </div>
+    <div class="ticket" aria-label="국가장학금 1차 신청 마감까지 남은 날">
+      <div class="stub"><b id="tkD">D-</b><span>1월 7일 18시 마감</span></div>
+      <div class="tk">
+        <h2>2027학년도 1학기 국가장학금 1차 신청 중</h2>
+        <p>2026.11.24(화) 9시 ~ 2027.1.7(목) 18시</p>
+        <p>서류 제출·가구원 동의는 1월 14일 18시까지</p>
+        <p>재학생은 1차 신청이 원칙이에요. 교내 장학금도 이 신청으로 나온 소득구간을 써요.</p>
+        <a href="https://www.kosaf.go.kr" target="_blank" rel="noopener">한국장학재단에서 신청하기</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in wrap">
+    <aside>
+      <h2>내 조건</h2>
+      <p class="hint">처음 값은 예시(2학년, 평점 3.6)예요. 내 정보로 바꾸면 바로 다시 계산해요. 입력한 값은 이 기기에만 저장돼요.</p>
+      <form id="pf" autocomplete="off">
+        <div class="row2">
+          <div class="f"><label for="year">학년</label>
+            <select id="year"><option value="0">2027 신입생</option><option value="1">1학년</option><option value="2" selected>2학년</option><option value="3">3학년</option><option value="4">4학년</option></select></div>
+          <div class="f"><label for="cr">직전학기 학점</label>
+            <input id="cr" type="number" min="0" max="30" step="1" value="18" inputmode="numeric"></div>
+        </div>
+        <div class="f"><label for="gpa">직전학기 평점 (4.5 만점)</label>
+          <input id="gpa" type="number" min="0" max="4.5" step="0.01" value="3.6" inputmode="decimal"></div>
+        <div class="f"><label for="band">학자금 지원구간</label>
+          <select id="band">
+            <option value="unknown">아직 몰라요</option>
+            <option value="basic">기초생활수급·차상위</option>
+            <option value="ga">가구간 (옛 1~3구간)</option>
+            <option value="na">나구간 (옛 4~6구간)</option>
+            <option value="da">다구간 (옛 7~8구간)</option>
+            <option value="ra">라구간 (옛 9구간)</option>
+            <option value="ma">마구간 (옛 10구간)</option>
+          </select></div>
+        <div class="f"><label for="hs">출신 고교 지역</label>
+          <select id="hs">
+            <option value="gwcoal">강원 폐광지역 (삼척·태백·영월·정선)</option>
+            <option value="gw" selected>강원도 그 밖의 지역</option>
+            <option value="coalout">문경·보령·화순</option>
+            <option value="other">그 밖의 다른 시·도</option>
+          </select></div>
+        <div class="f"><label for="house">사는 곳</label>
+          <select id="house"><option value="rent" selected>학교 근처 자취·하숙 (임대)</option><option value="dorm">기숙사</option><option value="home">본가에서 통학</option></select></div>
+        <div class="f"><span class="lab">해당하는 것 모두</span>
+          <div class="chips" id="flags">
+            <label class="chip"><input type="checkbox" value="res" checked>강원도 주민등록 1년 이상</label>
+            <label class="chip"><input type="checkbox" value="multi">3자녀 이상 가구</label>
+            <label class="chip"><input type="checkbox" value="loan">학자금 대출 이용 중</label>
+            <label class="chip"><input type="checkbox" value="fam">가족이 본교에 함께 재학</label>
+            <label class="chip"><input type="checkbox" value="club">학생회·학보사 활동</label>
+            <label class="chip"><input type="checkbox" value="dis">장애 학생</label>
+            <label class="chip"><input type="checkbox" value="vet">국가유공자 본인·자녀</label>
+            <label class="chip"><input type="checkbox" value="nk">북한이탈주민 본인·자녀</label>
+            <label class="chip"><input type="checkbox" value="sos">최근 갑자기 형편이 어려워짐</label>
+            <label class="chip"><input type="checkbox" value="grad">대학원 진학 희망</label>
+            <label class="chip"><input type="checkbox" value="sme">중소기업 취업·창업 희망</label>
+          </div></div>
+        <button type="button" class="reset" id="reset">예시 값으로 되돌리기</button>
+      </form>
+    </aside>
+
+    <section aria-label="결과" id="res">
+      <div class="sum">
+        <div class="nums">
+          <div class="n-yes"><b id="nY">0</b>조건 맞음</div>
+          <div class="n-maybe"><b id="nM">0</b>확인 필요</div>
+          <div class="n-no"><b id="nN">0</b>해당 없음</div>
+        </div>
+        <div class="meter" aria-hidden="true"><i class="y" id="mY"></i><i class="m" id="mM"></i></div>
+        <div class="tabs" id="tabs">
+          <button type="button" data-c="all" aria-pressed="true">전체</button>
+          <button type="button" data-c="교내" aria-pressed="false">교내</button>
+          <button type="button" data-c="국가" aria-pressed="false">국가</button>
+          <button type="button" data-c="지역·재단" aria-pressed="false">지역·재단</button>
+          <button type="button" data-c="saved" aria-pressed="false">저장한 것</button>
+        </div>
+      </div>
+      <p class="alert" id="alert"></p>
+      <div class="list" id="list"></div>
+      <button type="button" class="more" id="more"></button>
+    </section>
+  </div>
+</main>
+
+<section class="band plan">
+  <div class="in">
+    <h2>다가오는 장학 일정</h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<div class="mbar" id="mbar" aria-live="polite"><span><b id="bY">0</b>개 조건 맞음 · <b id="bM">0</b>개 확인 필요</span><a href="#res">결과 보기</a></div>
+
+<footer class="band foot">
+  <div class="in">
+    <h2>정보 기준과 출처</h2>
+    <p>2026년 11월 25일 기준으로 정리했어요. 장학금 기준과 금액은 학기마다 바뀌니 신청 전에 공고를 꼭 확인하세요. 교내 장학 문의: 삼척캠퍼스 교육지원과(장학) 033-570-6220</p>
+    <ul>
+      <li><a href="https://www.kangwon.ac.kr/ko/conts/695/web.do" target="_blank" rel="noopener">강원대학교 삼척캠퍼스 교내장학 안내</a> · <a href="https://www.kangwon.ac.kr/ko/conts/702/web.do" target="_blank" rel="noopener">교외장학 안내</a></li>
+      <li><a href="https://www.anewsa.com/detail.php?number=3220882" target="_blank" rel="noopener">2027학년도 1학기 국가장학금 1차 신청 (교육부·한국장학재단 발표)</a></li>
+      <li><a href="https://www.nocutnews.co.kr/news/6431466" target="_blank" rel="noopener">2026년 국가장학금·다자녀 지원 금액</a> · <a href="https://www.metroseoul.co.kr/article/20260829500018" target="_blank" rel="noopener">지방 국립대 전액 장학금</a></li>
+      <li><a href="https://gender.halla.ac.kr/bbs/kr/24/19272/download.do" target="_blank" rel="noopener">강원인재원 2026 주거비 장학생 선발 공고</a> · <a href="https://physics.inu.ac.kr/bbs/inu/249/382935/download.do" target="_blank" rel="noopener">2026 강원랜드 멘토링 장학 모집 안내</a></li>
+    </ul>
+    <p>판정은 공개된 최저 기준만 비교한 결과예요. 대부분의 장학금은 기준을 넘은 학생 중에서 다시 선발하므로 "조건 맞음"이 수혜 확정은 아니에요.</p>
+  </div>
+</footer>
+
+<script>
+{
+const B={basic:0,ga:1,na:2,da:3,ra:4,ma:5,unknown:-1};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KOSAF='https://www.kosaf.go.kr', IN='https://www.kangwon.ac.kr/ko/conts/695/web.do', OUT='https://www.kangwon.ac.kr/ko/conts/702/web.do', NEWS='https://www.anewsa.com/detail.php?number=3220882';
+const natGrade=p=>{
+  if(p.year===0)return['yes','신입생은 성적 기준 없이 소득구간만 봐요.'];
+  if(p.cr>=12&&p.gpa>=3.0)return['yes','직전학기 12학점·80점(약 B0) 기준을 넘어요.'];
+  if(p.cr>=12&&p.gpa>=2.0&&B[p.band]>=0&&B[p.band]<=1)return['maybe','기초~가구간은 70점 이상이면 C학점 경고제로 2회까지 받을 수 있어요.'];
+  return['no','직전학기 12학점 이상, 80점(약 B0) 이상이 필요해요.'];
+};
+const S=[
+ {id:'n1',cat:'국가',name:'국가장학금 Ⅰ유형',org:'한국장학재단',
+  amt:p=>({basic:'등록금 전액',ga:'연 600만 원',na:'연 440만 원',da:'연 360만 원',ra:'연 100만 원',ma:'지원 없음'}[p.band]||'연 최대 600만 원 (기초·차상위는 등록금 전액)'),
+  when:'1차 2026.11.24 ~ 2027.1.7 18시',due:'2027-01-07',how:'한국장학재단 누리집·앱',url:KOSAF,src:NEWS,
+  chk:p=>p.band==='ma'?['no','마구간(옛 10구간)은 지원 대상이 아니에요.']:p.band==='unknown'?['maybe','구간은 신청해야 나와요. 1차 기간에 꼭 신청하세요.']:natGrade(p)},
+ {id:'n2',cat:'국가',name:'국가장학금 Ⅱ유형 (대학 연계)',org:'한국장학재단·강원대',amt:()=>'학교 자체 기준으로 추가 지원',
+  when:'Ⅰ유형과 같은 신청으로 접수',due:'2027-01-07',how:'국가장학금 신청 시 자동 포함',url:KOSAF,src:OUT,
+  chk:p=>p.band==='ma'?['no','라구간(옛 9구간) 이하만 대상이에요.']:p.band==='unknown'?['maybe','국가장학금을 신청해 구간이 나오면 학교 기준으로 심사해요.']:['maybe','라구간 이하라 대상이에요. 금액은 학교 기준으로 정해져요.']},
+ {id:'n3',cat:'국가',name:'다자녀 국가장학금',org:'한국장학재단',
+  amt:p=>({basic:'등록금 전액',ga:'첫째·둘째 연 610만 원, 셋째부터 전액',na:'첫째·둘째 연 505만 원, 셋째부터 전액',da:'첫째·둘째 연 465만 원, 셋째부터 전액',ra:'첫째·둘째 연 135만 원, 셋째부터 연 200만 원'}[p.band]||'Ⅰ유형보다 많음, 셋째부터 등록금 전액')+' (2026년 기준)',
+  when:'국가장학금 1차 신청과 같음',due:'2027-01-07',how:'국가장학금 신청 시 함께 심사',url:KOSAF,src:'https://www.nocutnews.co.kr/news/6431466',
+  chk:p=>!p.f.multi?['no','3자녀 이상 가구의 학생만 대상이에요.']:p.band==='ma'?['no','라구간 이하만 대상이에요.']:p.band==='unknown'?['maybe','3자녀 이상 가구예요. 구간은 신청 후 확인돼요.']:natGrade(p)},
+ {id:'n4',cat:'국가',name:'지방 국립대 전액 장학금 (지역균형발전)',org:'교육부·한국장학재단',amt:()=>'등록금 전액 (소득 무관)',
+  when:'국가장학금 신청으로 접수',due:'2027-01-07',how:'국가장학금 신청 필수',url:KOSAF,src:'https://www.metroseoul.co.kr/article/20260829500018',
+  chk:p=>p.year===0?['yes','2027학년도 지방 국립대 신입생은 구간과 관계없이 대상이에요(의약계열 제외).']:['no','발표된 내용으로는 2027학년도 신입생부터 적용돼요.']},
+ {id:'n5',cat:'국가',name:'국가근로장학금',org:'한국장학재단',amt:()=>'일한 시간 × 시급',
+  when:'국가장학금 1차 신청과 같음',due:'2027-01-07',how:'한국장학재단에서 함께 신청',url:KOSAF,src:NEWS,
+  chk:p=>p.year===0?['maybe','신입생도 신청할 수 있어요. 소득이 낮을수록 우선 선발돼요.']:p.gpa<2.0?['no','직전학기 성적 70점(약 C0) 이상이 필요해요.']:B[p.band]>=4?['maybe','성적 기준은 넘지만 소득이 낮은 학생부터 뽑아서, 라·마구간은 순서가 늦어요.']:['yes','직전학기 70점(약 C0) 이상이에요. 소득이 낮을수록 우선 선발돼요.']},
+ {id:'n6',cat:'국가',name:'주거안정장학금',org:'한국장학재단',amt:()=>'월 최대 20만 원 (연 최대 240만 원)',
+  when:'학기별 공고 (2026-1학기는 국가장학금과 통합 신청)',due:null,how:'한국장학재단 신청 후 매달 지급 요청',url:KOSAF,src:'https://hknu.ac.kr/bbs/kor/71/114873/download.do',
+  chk:p=>p.band==='basic'&&p.house==='rent'?['yes','기초·차상위이고 학교 근처에서 자취해요. 부모님 주소가 통학하기 먼 곳이어야 해요.']:p.band==='basic'?['maybe','자취 등 주거비를 내고 부모님 주소가 먼 곳이면 대상이에요.']:p.band==='unknown'&&p.house==='rent'?['maybe','기초생활수급·차상위 가구일 때만 대상이에요.']:['no','기초생활수급·차상위 가구 학생만 대상이에요.']},
+ {id:'n7',cat:'국가',name:'희망사다리 Ⅰ유형 (중소기업 취업연계)',org:'한국장학재단',amt:()=>'재단 공고 확인',
+  when:'학기별 신규 선발 공고',due:null,how:'한국장학재단 누리집',url:KOSAF,src:'https://cse.snu.ac.kr/ko/community/notice/25462',
+  chk:p=>!p.f.sme?['no','중소·중견기업 취업이나 창업을 희망하는 학생이 대상이에요.']:p.year<3?['no','3학년 이상 재학생이 대상이에요.']:(p.cr<12||p.gpa<2.0)?['no','직전학기 12학점 이상, 70점 이상이 필요해요.']:['yes','3학년 이상이고 취업·창업 희망 조건에 맞아요.']},
+ {id:'k1',cat:'교내',name:'성적우수장학금',org:'강원대 삼척캠퍼스',amt:()=>'A~D급 등록금 감면',
+  when:'매 학기 학과에서 선발',due:null,how:'신청 없이 학과가 선발',url:IN,src:IN,
+  chk:p=>p.year===0?['no','신입생은 입학 성적으로 따로 선발해요.']:p.cr<12?['no','직전학기 12학점 이상이 필요해요.']:p.gpa>=3.75?['yes','A급 최저기준(3.75)을 넘어요. 등급은 학과 세부기준으로 정해져요.']:p.gpa>=3.0?['yes','D급 최저기준(3.0) 이상이에요. 학과 안 순위로 등급이 정해져요.']:['no','평점 3.0 이상부터 대상이에요.']},
+ {id:'k2',cat:'교내',name:'BEST KNU 장학금',org:'강원대 삼척캠퍼스',amt:()=>'A급',
+  when:'매 학기 학과에서 선발',due:null,how:'신청 없이 학과가 선발',url:IN,src:IN,
+  chk:p=>p.year>0&&p.cr>=12&&p.gpa>=4.0?['maybe','학과(학년) 직전학기 최고 평점이면 받아요.']:['no','평점 4.0 이상이면서 학과(학년) 최고 평점자가 대상이에요.']},
+ {id:'k3',cat:'교내',name:'저소득층 학업장려장학금',org:'강원대 삼척캠퍼스',amt:()=>'학교 기준',
+  when:'국가장학금 소득구간 산정 후 선발',due:'2027-01-07',how:'국가장학금 신청이 곧 신청',url:IN,src:IN,
+  chk:p=>p.band==='unknown'?['maybe','국가장학금을 신청해 소득구간이 나와야 심사 대상이 돼요.']:p.band==='ma'?['no','저소득층 대상이라 마구간(옛 10구간)은 해당되기 어려워요.']:B[p.band]<=1?['maybe','소득구간 정보로 선발해요. 구간이 낮아 유리해요.']:['maybe','소득구간 정보로 선발해요. 구간이 낮을수록 유리해요.']},
+ {id:'k4',cat:'교내',name:'국가유공자 장학금',org:'강원대 삼척캠퍼스',amt:()=>'A급',
+  when:'매 학기 신청',due:null,how:'증빙서류와 함께 신청',url:IN,src:IN,
+  chk:p=>!p.f.vet?['no','국가유공자 본인 또는 자녀가 대상이에요.']:['yes','본인은 성적 제한이 없고, 자녀는 직전학기 70점 이상이면 돼요.']},
+ {id:'k5',cat:'교내',name:'자아실현장학금 (장애 학생)',org:'강원대 삼척캠퍼스',amt:()=>'중증 A급, 경증 C급',
+  when:'매 학기 신청',due:null,how:'교육지원과에 신청',url:IN,src:IN,
+  chk:p=>!p.f.dis?['no','장애 학생이 대상이에요.']:p.cr<12?['no','직전학기 12학점 이상이 필요해요.']:p.gpa>=2.5?['yes','중증(평점 2.0 이상)과 경증(2.5 이상) 기준을 모두 넘어요.']:p.gpa>=2.0?['maybe','중증이면 대상이에요. 경증은 평점 2.5 이상이 필요해요.']:['no','평점 2.0 이상이 필요해요.']},
+ {id:'k6',cat:'교내',name:'북한이탈주민 학업장려장학금',org:'강원대 삼척캠퍼스',amt:()=>'A급',
+  when:'매 학기 신청',due:null,how:'교육지원과에 신청',url:IN,src:IN,
+  chk:p=>!p.f.nk?['no','북한이탈주민 본인 또는 자녀가 대상이에요.']:['yes','본인은 성적 제한이 거의 없고, 자녀는 70점 이상이면 돼요.']},
+ {id:'k7',cat:'교내',name:'동시재학장학금',org:'강원대 삼척캠퍼스',amt:()=>'A·B·D급 (가족 중 1명)',
+  when:'매 학기 신청',due:null,how:'교육지원과에 신청',url:IN,src:IN,
+  chk:p=>!p.f.fam?['no','가족이 본교에 함께 다니는 학생이 대상이에요.']:p.cr>=12&&p.gpa>=3.0?['yes','12학점·평점 3.0 기준을 넘어요. 고학년이 우선이에요.']:['no','직전학기 12학점, 평점 3.0 이상이 필요해요.']},
+ {id:'k8',cat:'교내',name:'학교사랑장학금',org:'강원대 삼척캠퍼스',amt:()=>'A~D급',
+  when:'해당 부서에서 선발',due:null,how:'소속 기구·부서 추천',url:IN,src:IN,
+  chk:p=>!p.f.club?['no','학생자치기구 임원, 학보사·방송사 기자 등이 대상이에요.']:p.cr>=12&&p.gpa>=2.5?['yes','12학점·평점 2.5 기준을 넘어요.']:['no','직전학기 12학점, 평점 2.5 이상이 필요해요.']},
+ {id:'k9',cat:'교내',name:'KNU-SOS 장학금',org:'강원대 삼척캠퍼스',amt:()=>'정액 지급',
+  when:'수시',due:null,how:'장학사정관 추천 후 심의',url:IN,src:IN,
+  chk:p=>!p.f.sos?['no','갑작스러운 경제 사정 변화로 어려운 학생이 대상이에요.']:['maybe','장학사정관 상담·추천 후 위원회에서 심의해요.']},
+ {id:'k10',cat:'교내',name:'학부연구생장학금',org:'강원대 삼척캠퍼스',amt:()=>'근로 시급 (월 40시간 이내)',
+  when:'학기별',due:null,how:'학과장·부서장 추천',url:IN,src:IN,
+  chk:p=>!p.f.grad?['no','대학원 진학 예정 학부생이 대상이에요.']:['maybe','학과장이나 지도교수 추천을 받아야 해요.']},
+ {id:'k11',cat:'교내',name:'총동문회·발전기금·교수 장학금 등',org:'삼척캠퍼스 기탁 장학',amt:()=>'장학금마다 다름',
+  when:'학교 장학공지에 수시 공고',due:null,how:'공고별 신청',url:OUT,src:OUT,
+  chk:()=>['maybe','성적이나 가정 형편으로 선발해요. 장학공지 게시판을 자주 확인하세요.']},
+ {id:'r1',cat:'지역·재단',name:'강원인재원 주거비 장학금',org:'강원인재원',amt:()=>'100만 원',
+  when:'매년 3월 (2026년: 3.19~4.9)',due:'2027-03',how:'강원인재원 누리집 온라인 접수',url:'https://injae.gwd.go.kr',src:'https://gender.halla.ac.kr/bbs/kr/24/19272/download.do',
+  chk:p=>p.house!=='rent'?['no','학교 근처에서 4개월 이상 임대해 살아야 해요(기숙사 제외).']:!p.f.res?['no','본인 주민등록이 강원도에 1년 이상 있어야 해요.']:(p.hs==='coalout'||p.hs==='other')?['maybe','타 시도 출신 70명 선발, 강원도 거주 기간이 긴 순이에요.']:p.band==='unknown'?['maybe','도내 고교 출신은 옛 5구간 이하만 대상이에요. 구간을 확인하세요.']:B[p.band]<=1?['yes','도내 고교 출신, 옛 5구간 이하 조건에 맞아요. 주거안정장학금과 중복은 안 돼요.']:p.band==='na'?['maybe','나구간(옛 4~6구간) 중 옛 5구간까지만 대상이에요.']:['no','도내 고교 출신은 옛 5구간 이하만 대상이에요.']},
+ {id:'r2',cat:'지역·재단',name:'강원랜드 멘토링 장학',org:'(주)강원랜드',amt:()=>'장학금 + 멘토링 활동 (금액은 공고 확인)',
+  when:'매년 4월 (2026년: 4.17~4.29)',due:'2027-04',how:'강원랜드 멘토링 장학 누리집',url:'https://www.high1scholarship.co.kr',src:'https://physics.inu.ac.kr/bbs/inu/249/382935/download.do',
+  chk:p=>(p.hs==='gwcoal'||p.hs==='coalout')?['yes','석탄산업전환지역 고교를 졸업했어요. 주 1회 활동보고서 등 멘토링 활동이 필수예요.']:['no','정선·태백·영월·삼척·문경·보령·화순 소재 고교 졸업생이 대상이에요.']},
+ {id:'r3',cat:'지역·재단',name:'폐광지역 저소득층 대학생 학자금',org:'강원특별자치도',amt:()=>'학기별 학자금 (2026-1학기 7명, 총 약 700만 원)',
+  when:'학기별 공고',due:null,how:'강원특별자치도 제2청사 공고 확인',url:'https://www.news1.kr/amp/local/kangwon/6244458',src:'https://www.news1.kr/amp/local/kangwon/6244458',
+  chk:p=>p.hs!=='gwcoal'?['no','태백·삼척·영월·정선 지역 저소득층 대학생이 대상이에요.']:(p.band==='unknown'||B[p.band]<=1)?['maybe','지역 저소득층 대상이에요. 거주 요건은 공고에서 확인하세요.']:['no','저소득층 가구가 대상이에요.']},
+ {id:'r4',cat:'지역·재단',name:'강원 청년·대학생 학자금대출 이자지원',org:'강원인재원',amt:()=>'학자금 대출 이자',
+  when:'연 1회 (2025년: 7월 공고)',due:'2027-07',how:'강원인재원 누리집',url:'https://injae.gwd.go.kr',src:'https://injae.gwd.go.kr',
+  chk:p=>!p.f.loan?['no','학자금 대출을 이용 중인 학생이 대상이에요.']:(p.hs==='gw'||p.hs==='gwcoal'||p.f.res)?['maybe','강원 출신 청년·대학생 대상이에요. 세부 요건은 공고를 확인하세요.']:['no','강원특별자치도 출신 청년·대학생이 대상이에요.']}
+];
+const TL=[
+ {d:'2026-11-24',t:'국가장학금·국가근로장학금 1차 신청 시작',x:'한국장학재단 누리집·앱, 24시간 신청',start:1},
+ {d:'2027-01-07',t:'1차 신청 마감 (18시)',x:'재학생은 1차 신청이 원칙, 놓치면 재학 중 2번만 구제',hot:1},
+ {d:'2027-01-14',t:'서류 제출·가구원 동의 마감 (18시)',x:'가구원 동의가 빠지면 소득구간이 안 나와요',hot:1},
+ {d:'2027-03',t:'강원인재원 주거비 장학금 (예상)',x:'2026년엔 3월 19일~4월 9일'},
+ {d:'2027-04',t:'강원랜드 멘토링 장학 (예상)',x:'2026년엔 4월 17일~29일'},
+ {d:'2027-07',t:'강원 학자금대출 이자지원 (예상)',x:'2025년엔 7월 공고'}
+];
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const dday=d=>{if(!d||d.length<10)return null;const [y,m,dd]=d.split('-').map(Number);return Math.round((new Date(y,m-1,dd)-today())/864e5)};
+const dlabel=n=>n===null?'':n>0?'D-'+n:n===0?'오늘 마감':'마감';
+const fmtDate=d=>{const [y,m,dd]=d.split('-');return '<small>'+esc(y)+'년</small>'+(dd?(+m)+'월 '+(+dd)+'일':(+m)+'월')};
+const DEF={year:2,cr:18,gpa:3.6,band:'unknown',hs:'gw',house:'rent',f:{res:true}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(store.get('knuSc.saved')||[]),cat='all',showNo=false;
+const $=id=>document.getElementById(id);
+const fill=p=>{$('year').value=p.year;$('cr').value=p.cr;$('gpa').value=p.gpa;$('band').value=p.band;$('hs').value=p.hs;$('house').value=p.house;
+  document.querySelectorAll('#flags input').forEach(i=>{i.checked=!!p.f[i.value]})};
+const read=()=>{const f={};document.querySelectorAll('#flags input').forEach(i=>{f[i.value]=i.checked});
+  const num=(v,d)=>{const x=parseFloat(v);return isNaN(x)?d:x};
+  return{year:+$('year').value,cr:num($('cr').value,0),gpa:Math.min(4.5,num($('gpa').value,0)),band:$('band').value,hs:$('hs').value,house:$('house').value,f}};
+const ORD={yes:0,maybe:1,no:2},KEY={yes:'조건 맞음',maybe:'확인 필요',no:'해당 없음'};
+const render=()=>{
+  const p=read();store.set('knuSc.profile',p);
+  const rs=S.map(s=>{const [st,why]=s.chk(p);return{...s,st,why,dd:dday(s.due)}});
+  const c={yes:0,maybe:0,no:0};rs.forEach(r=>c[r.st]++);
+  $('nY').textContent=c.yes;$('nM').textContent=c.maybe;$('nN').textContent=c.no;$('bY').textContent=c.yes;$('bM').textContent=c.maybe;
+  $('mY').style.width=(c.yes/rs.length*100)+'%';$('mM').style.width=(c.maybe/rs.length*100)+'%';
+  const nd=dday('2027-01-07');
+  $('alert').innerHTML=p.band==='unknown'
+    ?'<b>먼저 할 일:</b> 국가장학금 1차 신청('+esc(dlabel(nd))+'). 신청해야 소득구간이 나오고, 교내 저소득층 장학금도 이 구간으로 심사해요.'
+    :'<b>잊지 마세요:</b> 소득구간은 학기마다 다시 산정돼요. 2027-1학기 국가장학금도 1월 7일 18시까지 신청하세요('+esc(dlabel(nd))+').';
+  let v=rs.filter(r=>cat==='all'||(cat==='saved'?saved.has(r.id):r.cat===cat));
+  const hidden=v.filter(r=>r.st==='no').length;
+  if(!showNo&&cat!=='saved')v=v.filter(r=>r.st!=='no');
+  v.sort((a,b)=>ORD[a.st]-ORD[b.st]||((a.dd??999)-(b.dd??999)));
+  $('list').innerHTML=v.length?v.map(r=>{
+    const urg=r.dd!==null&&r.dd>=0&&r.dd<=60;
+    return '<article class="card '+r.st+'"><div class="tags"><span class="st '+r.st+'">'+KEY[r.st]+'</span><span class="cat">'+esc(r.cat)+' · '+esc(r.org)+'</span>'+(urg?'<span class="dd">'+esc(dlabel(r.dd))+'</span>':'')+'</div>'
+    +'<div class="ch"><h3>'+esc(r.name)+'</h3><button type="button" class="save" data-id="'+esc(r.id)+'" aria-pressed="'+saved.has(r.id)+'" aria-label="'+esc(r.name)+' 저장">'+(saved.has(r.id)?'저장됨':'저장')+'</button></div>'
+    +'<p class="amt">'+esc(r.amt(p))+'</p><p class="why" data-k="'+(r.st==='yes'?'왜?':r.st==='maybe'?'확인:':'이유:')+'">'+esc(r.why)+'</p>'
+    +'<div class="meta"><div>신청 시기 <b>'+esc(r.when)+'</b></div><div>신청 방법 <b>'+esc(r.how)+'</b></div></div>'
+    +'<div class="links"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">신청·안내 페이지</a><a href="'+esc(r.src)+'" target="_blank" rel="noopener">근거 자료</a></div></article>'}).join('')
+    :'<div class="empty">'+(cat==='saved'?'저장한 장학금이 없어요. 카드의 저장 버튼을 눌러 모아두세요.':'이 분류에는 조건에 맞는 장학금이 없어요.')+'</div>';
+  $('more').hidden=cat==='saved'||hidden===0;
+  $('more').textContent=showNo?'해당 없는 장학금 숨기기':'해당 없는 장학금 '+hidden+'개도 보기 (이유 포함)';
+};
+const renderTL=()=>{
+  $('tl').innerHTML=TL.map(e=>{const n=dday(e.d);
+    const badge=n===null?'<span></span>':(e.start&&n<=0)?'<span class="cat now">진행 중</span>':n>=0?'<span class="dd cat">'+esc(dlabel(n))+'</span>':'<span class="cat">지남</span>';
+    return '<li class="'+(e.hot?'hot':'')+'"><time datetime="'+esc(e.d)+'">'+fmtDate(e.d)+'</time><span>'+esc(e.t)+'<span class="x">'+esc(e.x)+'</span></span>'+badge+'</li>'}).join('');
+  const n=dday('2027-01-07');$('tkD').textContent=dlabel(n);
+};
+fill(Object.assign({},DEF,store.get('knuSc.profile')||{}));
+$('pf').addEventListener('input',render);
+$('pf').addEventListener('change',render);
+$('pf').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{fill(DEF);render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b)return;const id=b.dataset.id;
+  saved.has(id)?saved.delete(id):saved.add(id);store.set('knuSc.saved',[...saved]);render()});
+$('more').addEventListener('click',()=>{showNo=!showNo;render()});
+renderTL();render();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>$('mbar').classList.toggle('off',en.isIntersecting))},{rootMargin:'0px 0px -40% 0px'});io.observe($('list'))}
+}
+</script>
+</body>
+</html>
